@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Enoch Makinde creative project</title>
+<meta name="claude:search" content="A six-slide presentation for an AI internship creative project. A student introduces himself, shows a data puzzle he solved, replays a morning check by an AI agent he built, and explains how he improved it. Cream, orange and deep green slides with rounded cards; move with arrow keys, swipes or buttons. Also called a slide deck or portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+
+/* === THEME: change these to change the whole look === */
+:root{color-scheme:light;--cream:#FEF7F1;--paper:#FFFDFB;--ink:#17211D;--soft:#4B5751;--orange:#F58331;--burnt:#A8430A;--peach:#FFDCC8;--green:#1F3A32;--line:#EADFD5;--slide-bg:var(--cream);--stage-bg:#FEF7F1;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* === TYPE === */
+body{font-family:'Poppins',Arial,sans-serif;color:var(--ink)}
+.slide{padding:92px 120px}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.08}h1{font-size:132px}h2{font-size:76px}
+h3{font-size:34px;line-height:1.3;font-weight:600}p{font-size:31px;line-height:1.5;text-wrap:pretty}
+.lab{font-size:27px;line-height:1.35;font-weight:600;color:var(--burnt)}.sm{font-size:26px;line-height:1.45}.soft{color:var(--soft)}
+a{color:inherit;text-underline-offset:5px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:28px;padding:32px 38px}
+/* === ENTRANCES: each item waits its own --d === */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+.slide.visible .reveal{opacity:1;transform:none}
+/* === SLIDE 1: hello === */
+#s1{padding:0;display:grid;grid-template-columns:1090px 830px}
+#s1 .l{padding:0 60px 40px 120px;display:flex;flex-direction:column;justify-content:center;gap:38px}
+#s1 .pill{align-self:flex-start;font-size:27px;font-weight:500;background:var(--peach);border:2px solid var(--orange);border-radius:50px;padding:12px 30px}
+#s1 .big{font-size:42px;line-height:1.4;text-wrap:balance}
+#s1 .r{background:radial-gradient(#4d6e63 2.5px,transparent 3px) 0 0/34px 34px,var(--green);padding:0 90px 40px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+#s1 .r h3{color:var(--cream);background:var(--green);align-self:flex-start;padding:4px 14px 4px 0}
+#s1 .r .card{border:0}#s1 .r .card:nth-of-type(1){background:var(--orange)}#s1 .r .card:nth-of-type(1) .lab{color:var(--ink)}
+/* === SLIDE 2: why OpenSesame (three rising steps) === */
+#s2 .top{display:grid;grid-template-columns:860px 1fr;gap:80px}#s2 .top div{display:grid;gap:22px}#s2 .top p{font-size:29px}
+#s2 .steps{position:absolute;left:120px;right:120px;bottom:112px;height:430px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end}
+#s2 .steps .card{padding:36px 40px}#s2 .steps p:last-child{font-size:33px;line-height:1.4;margin-top:12px}
+#s2 .steps .card:nth-child(1){height:270px}#s2 .steps .card:nth-child(2){height:340px;background:var(--peach);border-color:var(--orange)}#s2 .steps .card:nth-child(3){height:410px;background:var(--orange);border-color:var(--orange)}#s2 .steps .card:nth-child(3) .lab{color:var(--ink)}#s2 .steps .card:nth-child(3) p:last-child{font-size:46px;line-height:1.2;font-weight:500}
+/* === SLIDE 3: the 13 missing numbers === */
+#s3{--slide-bg:var(--green);color:var(--cream)}
+#s3 .g{display:grid;grid-template-columns:950px 1fr;gap:72px;margin-top:56px}
+#dots{display:grid;grid-template-columns:repeat(20,38px);gap:10px;height:374px}
+#dots i{border-radius:8px;background:#6F9486;opacity:0}.visible #dots i{animation:pop .45s var(--ease) both;animation-delay:calc(var(--n)*7ms)}
+.visible #dots i.last{background:var(--orange);animation-delay:calc(1.5s + var(--k)*80ms)}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+#s3 .t{display:grid;gap:26px;align-content:start}#s3 b{color:#FFB37F;font-weight:600}
+#s3 .sm{color:#CFDDD7;margin-top:20px}#s3 .card{margin-top:34px;background:var(--peach);border:0;color:var(--ink)}
+/* === SLIDE 4: the agent, playing live === */
+#s4{--slide-bg:var(--paper)}#s4 h2{font-size:70px;white-space:nowrap}
+#s4 .in{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}#s4 .in p{font-size:29px}
+#s4 .w{display:grid;grid-template-columns:1290px 1fr;gap:50px;margin-top:46px}
+.win{border:3px solid var(--green);border-radius:26px;overflow:hidden;background:var(--paper)}
+.bar{background:var(--green);color:var(--cream);height:78px;padding:0 16px 0 32px;display:flex;align-items:center;justify-content:space-between}
+.bar button{font:600 25px Poppins,Arial;border:0;border-radius:40px;height:54px;padding:0 28px;background:var(--orange);color:var(--ink);cursor:pointer}
+.rowx{display:grid;grid-template-columns:290px 400px 1fr;gap:16px;padding:0 32px;height:104px;align-items:center;border-top:2px solid var(--line);font-size:26px;line-height:1.3;transition:background .4s}
+.rowx.head{height:52px;border:0;font-size:24px;color:var(--soft)}.rowx b{font-weight:600}.rowx span{transition:opacity .35s}
+.rowx.wait span{opacity:.0}.rowx.now{background:var(--cream)}.rowx.hit{background:var(--peach)}
+#s4 .n{display:grid;align-content:space-between}#s4 .n strong{display:block;font-size:50px;line-height:1.15;font-weight:600;color:var(--burnt)}
+/* === SLIDE 5: the loop === */
+#s5 .g{display:grid;grid-template-columns:720px 1fr;gap:90px;margin-top:40px}
+#loop{position:relative;width:720px;height:620px}#loop svg{position:absolute;inset:0;max-width:none;max-height:none}
+#loop path.run{stroke-dasharray:1;stroke-dashoffset:1}.visible #loop path.run{animation:draw 1.8s .4s var(--ease) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+#loop .card{position:absolute;width:290px;padding:20px 24px;text-align:center}#loop .mid{position:absolute;left:230px;top:262px;width:260px;text-align:center;font-size:32px;line-height:1.3;font-weight:600;color:var(--burnt)}
+#s5 .t{display:grid;gap:18px;align-content:start}#s5 .t p{font-size:29px}#s5 .t b{font-weight:600}#s5 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}#s5 .two .card{padding:26px 30px}#s5 .two p{font-size:27px;line-height:1.42;margin-top:8px}
+/* === SLIDE 6: close === */
+#s6{--slide-bg:var(--orange)}#s6 h1{font-size:124px}#s6 .big{font-size:42px;margin-top:26px;font-weight:500}
+#s6 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}#s6 .card{background:var(--cream);border:0}#s6 .card p{margin-top:8px;text-wrap:balance}
+#s6 .end{position:absolute;left:120px;right:120px;bottom:112px;display:flex;justify-content:space-between;align-items:end}
+/* === CONTROLS (outside the slides) === */
+.deck-controls{display:flex;align-items:center;gap:6px;background:#FFFDFB;border:1px solid #D9CCC0;border-radius:40px;padding:3px;bottom:12px}
+.deck-controls button{width:44px;height:40px;border:0;border-radius:30px;background:none;color:#17211D;font:600 20px Poppins,Arial;cursor:pointer}.deck-controls button:hover{background:#FFDCC8}.deck-controls span{font-size:14px;min-width:44px;text-align:center}
+:focus-visible{outline:3px solid #A8430A;outline-offset:3px}
+/* === PDF: show everything in its finished state === */
+@media print{@page{size:1920px 1080px;margin:0}*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.reveal,#dots i{opacity:1!important;transform:none!important}#dots i.last{background:var(--orange)!important}#loop path.run{stroke-dashoffset:0!important}.bar button{display:none}#s1{display:grid!important}}
+@media(prefers-reduced-motion:reduce){.reveal,#dots i,.visible #dots i{animation:none!important;transition:none!important;opacity:1;transform:none}#loop path.run{animation:none!important;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="deckStage">
+
+<section class="slide" id="s1" aria-label="Slide 1">
+ <div class="l"><p class="pill reveal">AI internship creative project</p><h1 class="reveal" style="--d:1">Hi, I’m Enoch Makinde</h1><p class="big reveal" style="--d:2">I use AI to take care of my repetitive tasks. I want to learn how to do that for a whole company.</p><p class="soft reveal" style="--d:3">Computer science, Georgetown University, Class of 2030</p></div>
+ <div class="r"><h3 class="reveal" style="--d:3">What I’ve handed off to AI so far</h3>
+  <div class="card reveal" style="--d:4"><p class="lab">Every morning</p><p>Checks about 50 program websites for new openings</p></div>
+  <div class="card reveal" style="--d:5"><p class="lab">Every deadline</p><p>Goes from my tracker to my calendar</p></div>
+  <div class="card reveal" style="--d:6"><p class="lab">Getting dressed</p><p>Picks an outfit using my closet, the weather and my calendar</p></div></div>
+</section>
+
+<section class="slide" id="s2" aria-label="Slide 2" data-bg="#FEF7F1">
+ <div class="top"><h2 class="reveal">AI made my days easier. I want to learn how to do that for other people.</h2>
+ <div><p class="reveal" style="--d:1">Over the past couple of months, I started using AI to automate some of my daily tasks. It’s made my life so much easier, and it made me want to know a lot more about AI.</p><p class="reveal" style="--d:2">Your Workforce Reinvention team does this for a whole company, with groups like Sales, Marketing and Finance.</p></div></div>
+ <div class="steps"><div class="card reveal" style="--d:3"><p class="lab">What I want to learn</p><p>How to build an AI tool that other people can rely on</p></div><div class="card reveal" style="--d:4"><p class="lab">What I want to build</p><p>One automation that takes a repetitive task away from a team, then gets better from their feedback</p></div><div class="card reveal" style="--d:5"><p class="lab">Where I want it to lead</p><p>A career in tech<br>where I build<br>with AI</p></div></div>
+</section>
+
+<section class="slide" id="s3" aria-label="Slide 3" data-bg="#1F3A32">
+ <h2 class="reveal">My strength: I keep checking until it’s right</h2>
+ <div class="g"><div><div id="dots" role="img" aria-label="160 squares, one for each record with no order number. The last 13 are orange."></div><p class="sm">Each square is a sales record with no order number. The 13 orange ones were the hardest to solve.</p><div class="card reveal" style="--d:6"><h3>What I’d bring to your team</h3><p>I test what AI gives me, and I listen when a teammate tells me to look again.</p></div></div>
+ <div class="t"><p class="reveal" style="--d:1">In Hoyalytics, a Georgetown data club, my team cleaned sales data for a practice client. <b>160 records had no order number.</b></p><p class="reveal" style="--d:2">I matched most of them by customer and time. The last 13 matched nothing.</p><p class="reveal" style="--d:3">I could have stopped there, but a teammate pushed me to look again. <b>Exactly 13 numbers were missing from the sequence,</b> so each record fit one gap.</p><p class="reveal" style="--d:4">All 160 were solved.</p></div></div>
+</section>
+
+<section class="slide" id="s4" aria-label="Slide 4" data-bg="#FFFDFB">
+ <h2 class="reveal">I built an AI agent that checks about 50 websites</h2>
+ <div class="in"><p class="reveal" style="--d:1"><b>The problem:</b> internships and programs open at different times. I was checking their websites one by one so I wouldn’t miss any.</p><p class="reveal" style="--d:2"><b>What I built:</b> a Claude agent that checks the official sites every morning, updates my Google Sheet and tells me what changed.</p></div>
+ <div class="w"><div class="win reveal" style="--d:3"><div class="bar"><p class="sm" id="say" aria-live="polite">Morning check finished: 1 program opened</p><button id="play" type="button">Replay the check</button></div><div class="rowx head"><span>Program</span><span>What the agent finds</span><span>What it does</span></div><div id="rows"></div></div>
+ <div class="n"><p class="sm reveal" style="--d:4"><strong>About 50</strong>programs watched</p><p class="sm reveal" style="--d:5"><strong>Every day</strong>since November 25, 2026</p><p class="sm reveal" style="--d:6"><strong>1 to 3 hours</strong>saved each week</p><p class="soft reveal" style="--d:7;font-size:24px;line-height:1.4">Sample programs. My real tracker stays private.</p></div></div>
+</section>
+
+<section class="slide" id="s5" aria-label="Slide 5" data-bg="#FEF7F1">
+ <h2 class="reveal">My instructions weren’t specific enough, so I kept testing until they were</h2>
+ <div class="g"><div id="loop"><svg width="720" height="620" viewBox="0 0 720 620" aria-hidden="true"><path d="M360 70A240 240 0 1 1 359 70" fill="none" stroke="#FFDCC8" stroke-width="16"/><path class="run" pathLength="1" d="M360 70A240 240 0 1 1 359 70" fill="none" stroke="#F58331" stroke-width="16"/><g fill="#A8430A"><path transform="translate(530 140) rotate(45)" d="M-16 -22L22 0L-16 22z"/><path transform="translate(530 480) rotate(135)" d="M-16 -22L22 0L-16 22z"/><path transform="translate(190 480) rotate(225)" d="M-16 -22L22 0L-16 22z"/><path transform="translate(190 140) rotate(315)" d="M-16 -22L22 0L-16 22z"/></g></svg>
+ <div class="card" style="left:215px;top:0"><h3>Write it</h3><p class="sm">Tell it what to do</p></div><div class="card" style="right:0;top:250px"><h3>Test it</h3><p class="sm">Read what it did</p></div><div class="card" style="left:215px;top:500px"><h3>Fix it</h3><p class="sm">Be more specific</p></div><div class="card" style="left:0;top:250px"><h3>Repeat</h3><p class="sm">Go again</p></div><p class="mid" style="top:394px;left:230px">Until it’s just right</p></div>
+ <div class="t"><h3 class="reveal" style="--d:2">Some of the rules it follows now</h3><p class="reveal" style="--d:3"><b>Trust only official sites.</b> A job board isn’t proof.</p><p class="reveal" style="--d:4"><b>Check before deleting.</b> Copy the row, read it back, then remove the old one.</p><p class="reveal" style="--d:5"><b>Don’t guess.</b> If a page can’t be read, say so.</p>
+ <div class="two"><div class="card reveal" style="--d:6;background:var(--peach);border-color:var(--orange)"><h3>What I did</h3><p>Picked the problem, set the rules, tested the results and decided what to change</p></div><div class="card reveal" style="--d:7"><h3>What Claude does</h3><p>Helped me build it. Now it checks the pages, updates the sheet and sends me a report</p></div></div></div></div>
+</section>
+
+<section class="slide" id="s6" aria-label="Slide 6" data-bg="#F58331">
+ <h1 class="reveal">AI is so cool,<br>and I want to learn more</h1><p class="big reveal" style="--d:1">I think it’s the future, especially in tech.</p>
+ <div class="two"><div class="card reveal" style="--d:2"><p class="lab">At work</p><p>AI can take the repetitive tasks so people get time back. It already gives me 1 to 3 hours a week.</p></div><div class="card reveal" style="--d:3"><p class="lab">In learning</p><p>You can learn AI by using it. I got better by trying something, seeing what went wrong and fixing it.</p></div></div>
+ <div class="end reveal" style="--d:4"><p>I’d love to keep learning with your team this summer.</p><p class="sm" style="text-align:right"><b>Enoch Makinde</b><br><a href="https://www.linkedin.com/in/enochmakinde">linkedin.com/in/enochmakinde</a></p></div>
+</section>
+</main></div>
+<nav class="deck-controls" aria-label="Slides"><button id="prev" type="button" aria-label="Previous slide">←</button><span id="count"></span><button id="next" type="button" aria-label="Next slide">→</button></nav>
+<script>
+{
+/* === SLIDE 3 SQUARES === */
+document.getElementById('dots').innerHTML=Array.from({length:160},(_,i)=>`<i class="${i>146?'last':''}" style="--n:${i};--k:${i-147}"></i>`).join('');
+/* === SLIDE 4 DEMO: made-up programs === */
+const data=[['Northlight Labs','Application is live, due Feb 12','<b>Moves it to my Internships tab</b>',1],['Blue Heron Institute','Only a job board says it’s open','Leaves it and notes a lead to confirm'],['Quarry Systems','The page needs a sign-in','Leaves it alone and tells me why']];
+const rows=document.getElementById('rows'),say=document.getElementById('say');let run=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const draw=(done,now=-1)=>rows.innerHTML=data.map((r,i)=>`<div class="rowx ${i<done?(r[3]?'hit':''):i===now?'now wait':'wait'}"><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span></div>`).join('');
+const finish=()=>{draw(3);say.textContent='Morning check finished: 1 program opened'};
+async function play(){const me=++run;if(still)return finish();for(let i=0;i<3;i++){draw(i,i);say.textContent=`Checking ${data[i][0]} (${i+1} of 3)`;await wait(1200);if(me!==run)return}finish()}
+document.getElementById('play').addEventListener('click',play);finish();
+/* === SLIDE CONTROLLER === */
+class SlidePresentation{
+ constructor(){this.slides=[...document.querySelectorAll('.slide')];this.stage=document.getElementById('deckStage');this.i=0;
+  const fit=()=>{const f=Math.min(innerWidth/1920,innerHeight/1080);this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`};fit();addEventListener('resize',fit);
+  const go=d=>this.show(this.i+d);
+  document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
+  addEventListener('keydown',e=>{if(e.target.closest?.('button')&&e.key===' ')return;const d={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}else if(e.key==='Home')this.show(0);else if(e.key==='End')this.show(9)});
+  let x=0,last=0;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true});
+  addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<20||Date.now()-last<800)return;last=Date.now();go(e.deltaY>0?1:-1)},{passive:true});
+  this.show(0)}
+ show(n){n=Math.max(0,Math.min(n,this.slides.length-1));const moved=n!==this.i;this.i=n;this.slides.forEach((s,k)=>{s.classList.toggle('active',k===n);s.classList.toggle('visible',k===n)});
+  document.documentElement.style.setProperty('--stage-bg',this.slides[n].dataset.bg||'#FEF7F1');document.getElementById('count').textContent=`${n+1} of ${this.slides.length}`;if(moved&&n===3)play();else{run++;finish()}}
+}
+window.deck=new SlidePresentation();
+}
+</script>
+</body>
+</html>
